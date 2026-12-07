@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" class="puerta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ATLAS</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ATLAS">
+<meta name="theme-color" content="#0D1B3D">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+@font-face{font-family:"Exo 2";font-weight:600;font-display:swap;src:url("tipos/exo-2-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:700;font-display:swap;src:url("tipos/exo-2-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:800;font-display:swap;src:url("tipos/exo-2-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:400;font-display:swap;src:url("tipos/lato-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:700;font-display:swap;src:url("tipos/lato-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:900;font-display:swap;src:url("tipos/lato-latin-900-normal.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:400;font-style:italic;font-display:swap;src:url("tipos/lato-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:700;font-style:italic;font-display:swap;src:url("tipos/lato-latin-700-italic.woff2") format("woff2")}
+html.puerta{background:#0D1B3D}
+#puerta{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));box-sizing:border-box;background:#0D1B3D;color:#fff;font:16px/1.45 Lato,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding-block:28px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+#puerta svg.logo{width:92px;height:92px}
+#puerta h1{margin:0;font:800 30px/1 "Exo 2",system-ui,sans-serif;letter-spacing:.14em;text-indent:.14em}
+#puerta p{margin:0;max-width:22rem;text-align:center;color:#C9D8EC}
+#puerta form{width:100%;max-width:22rem;display:flex;flex-direction:column;gap:14px}
+#puerta label{display:flex;flex-direction:column;gap:6px;font:700 13px/1.2 Lato,system-ui,sans-serif;color:#C9D8EC}
+#puerta input{font:16px/1.3 Lato,system-ui,sans-serif;color:#0D1B3D;background:#F3F8FE;border:2px solid transparent;border-radius:10px;padding:12px 12px;min-width:0}
+#puerta input:focus{outline:none;border-color:#1E88E5}
+#puerta button{font:700 16px/1 "Exo 2",system-ui,sans-serif;color:#fff;background:#1E88E5;border:0;border-radius:10px;padding:14px 16px;min-height:48px}
+#puerta button:active{background:#154A8E}
+#puerta button:disabled{opacity:.6}
+#puerta button.llano{background:transparent;color:#C9D8EC;font:400 14px/1.2 Lato,system-ui,sans-serif;text-decoration:underline;min-height:44px}
+#puerta .aviso{background:#C62828;color:#fff;border-radius:10px;padding:10px 12px;text-align:left;max-width:22rem;box-sizing:border-box;width:100%}
+#puerta .nota{font-size:13px;color:#9FB4D0}
+#nueva{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;background:#0D1B3D;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:14px/1.3 Lato,system-ui,sans-serif;box-shadow:0 6px 24px rgba(13,27,61,.35)}
+#nueva button{font:700 14px/1 "Exo 2",system-ui,sans-serif;color:#0D1B3D;background:#fff;border:0;border-radius:8px;padding:10px 12px;min-height:40px}
+</style>
+</head>
+<body>
+<div id="puerta">
+  <svg class="logo" viewBox="167 8 800 800" role="img" aria-label="ATLAS"><path d="M286 626C225 528 220 374 283 268C359 141 503 98 625 145C754 194 832 326 817 466C806 566 753 636 682 679" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M500 126L275 688L356 688L500 319L645 688L729 688Z" fill="#fff"/><path d="M431 468L553 468L638 688L599 688L521 510L431 510Z" fill="#fff"/><path d="M206 604C311 681 461 707 619 666C755 631 847 557 908 471" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M893 473L929 451L920 492Z" fill="#fff"/></svg>
+  <h1>ATLAS</h1>
+  <p id="estado-p">Abriendo…</p>
+  <div id="aviso-p" class="aviso" hidden></div>
+  <form id="alta" hidden autocomplete="off">
+    <label>Repositorio privado
+      <input id="repo" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuario/repositorio">
+    </label>
+    <label>Llave de acceso
+      <input id="llave" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Pega aquí la llave">
+    </label>
+    <button type="submit" id="entra">Entrar</button>
+    <p class="nota">La llave se guarda solo en este teléfono. Esta página no lleva datos: la app y sus datos se leen de tu repositorio privado.</p>
+  </form>
+  <button type="button" class="llano" id="otra" hidden>Cambiar de repositorio o de llave</button>
+</div>
+<script>
+(function(){
+"use strict";
+var K="atlasp_",$=function(i){return document.getElementById(i)};
+function lee(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function guarda(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));return true}catch(e){return false}}
+function quita(k){try{localStorage.removeItem(K+k)}catch(e){}}
+var cfg=lee("cfg")||{},RAMA="main",FICH="app/app.html";
+
+/* la primera vez, el repositorio puede venir en el enlace (?r=usuario/repositorio), para no teclearlo */
+try{var q=new URLSearchParams(location.search).get("r")||decodeURIComponent((location.hash||"").slice(1));if(q&&/^[\w.-]+\/[\w.-]+$/.test(q)&&!cfg.repo)cfg.repo=q}catch(e){}
+
+function pide(etag){var h={"Accept":"application/vnd.github.raw+json","Authorization":"Bearer "+cfg.llave};if(etag)h["If-None-Match"]=etag;
+  return fetch("https://api.github.com/repos/"+cfg.repo+"/contents/"+FICH+"?ref="+RAMA,{headers:h,cache:"no-store"}).then(function(r){
+    if(r.status===304)return{igual:true};
+    if(!r.ok)throw{code:r.status};
+    return r.text().then(function(t){if(t.indexOf("<script")<0)throw{code:"vacio"};return{t:t,etag:r.headers.get("ETag")||""}})},function(){throw{code:"red"}})}
+function motivo(c){
+  if(c===401)return"La llave no es válida o ha caducado. Crea una nueva y pégala aquí.";
+  if(c===403)return"La llave no tiene permiso para leer ese repositorio, o GitHub pide esperar unos minutos.";
+  if(c===404)return"No se encuentra la app. Revisa el nombre del repositorio (usuario/repositorio) y que la llave tenga permiso de contenidos sobre él.";
+  if(c==="red")return"Sin conexión. Vuelve a intentarlo cuando tengas cobertura.";
+  if(c==="vacio")return"El repositorio no tiene la app todavía.";
+  return"GitHub no ha respondido bien (código "+c+"). Vuelve a intentarlo en un momento."}
+function avisa(t){var a=$("aviso-p");if(!a)return;a.textContent=t||"";a.hidden=!t}
+function formulario(){$("estado-p").textContent="Conecta la app con tu repositorio privado.";$("alta").hidden=false;$("otra").hidden=true;$("repo").value=cfg.repo||"";$("llave").value=""}
+
+/* monta la app: su marcado entra en la página y sus guiones se ejecutan en orden */
+function monta(txt){var t=document.createElement("template");t.innerHTML=txt;var gs=[].slice.call(t.content.querySelectorAll("script"));
+  gs.forEach(function(s){s.parentNode.removeChild(s)});var p=$("puerta");if(p)p.parentNode.removeChild(p);
+  document.documentElement.classList.remove("puerta");document.body.appendChild(t.content);
+  gs.forEach(function(s){var n=document.createElement("script");n.textContent=s.textContent;document.body.appendChild(n)})}
+function nueva(){if($("nueva"))return;var d=document.createElement("div");d.id="nueva";d.innerHTML='<span>Hay una versión nueva de la app.</span><button type="button">Actualizar</button>';
+  d.querySelector("button").addEventListener("click",function(){location.reload()});document.body.appendChild(d)}
+
+window.ATLAS_PUERTA={repo:function(){return cfg.repo},llave:function(){return cfg.llave},
+  salir:function(){["cfg","app"].forEach(quita);location.reload()},
+  cambia:function(){quita("app");var c=lee("cfg")||{};delete c.llave;guarda("cfg",c);location.reload()}};
+
+function arranca(){var c=lee("app");
+  if(c&&c.t){monta(c.t);pide(c.etag).then(function(r){if(!r.igual&&r.t!==c.t){guarda("app",{t:r.t,etag:r.etag});nueva()}},function(){});return}
+  $("estado-p").textContent="Cargando la app…";$("otra").hidden=false;
+  pide().then(function(r){guarda("app",{t:r.t,etag:r.etag});monta(r.t)},function(e){avisa(motivo(e&&e.code));$("estado-p").textContent="No se ha podido abrir.";
+    var b=document.createElement("button");b.type="button";b.textContent="Reintentar";b.addEventListener("click",function(){location.reload()});$("puerta").insertBefore(b,$("otra"))})}
+
+$("alta").addEventListener("submit",function(ev){ev.preventDefault();var r=$("repo").value.trim().replace(/^https:\/\/github\.com\//i,"").replace(/\/+$/,""),l=$("llave").value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(r)){avisa("Escribe el repositorio como usuario/repositorio.");return}
+  if(l.length<20){avisa("Pega la llave completa.");return}
+  avisa("");cfg={repo:r,llave:l};var b=$("entra");b.disabled=true;b.textContent="Comprobando…";
+  pide().then(function(x){guarda("cfg",cfg);guarda("app",{t:x.t,etag:x.etag});monta(x.t)},function(e){b.disabled=false;b.textContent="Entrar";avisa(motivo(e&&e.code))})});
+$("otra").addEventListener("click",function(){avisa("");formulario()});
+
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+if(cfg.repo&&cfg.llave)arranca();else formulario();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Tipografías incluidas en la carpeta tipos/
+
+Exo 2 — Copyright 2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0).
+Lato — Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic, with Reserved Font Name "Lato".
+
+Ambas se distribuyen bajo la SIL Open Font License, Version 1.1. El texto completo de la licencia está en https://openfontlicense.org
