@@ -72,6 +72,8 @@ function lee(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return
 function guarda(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));return true}catch(e){return false}}
 function quita(k){try{localStorage.removeItem(K+k)}catch(e){}}
 var cfg=lee("cfg")||{},RAMA="main",FICH="app/app.html";
+try{if(new URLSearchParams(location.search).get("v")==="lab")FICH="app/laboratorio.html"}catch(e){}
+var CK=FICH==="app/app.html"?"app":"app_lab";   /* cada versión guarda su propia copia en el teléfono */   /* ?v=lab abre la copia de pruebas */
 
 /* la primera vez, el repositorio puede venir en el enlace (?r=usuario/repositorio), para no teclearlo */
 try{var q=new URLSearchParams(location.search).get("r")||decodeURIComponent((location.hash||"").slice(1));if(q&&/^[\w.-]+\/[\w.-]+$/.test(q)&&!cfg.repo)cfg.repo=q}catch(e){}
@@ -100,20 +102,20 @@ function nueva(){if($("nueva"))return;var d=document.createElement("div");d.id="
   d.querySelector("button").addEventListener("click",function(){location.reload()});document.body.appendChild(d)}
 
 window.ATLAS_PUERTA={repo:function(){return cfg.repo},llave:function(){return cfg.llave},
-  salir:function(){["cfg","app"].forEach(quita);location.reload()},
-  cambia:function(){quita("app");var c=lee("cfg")||{};delete c.llave;guarda("cfg",c);location.reload()}};
+  salir:function(){["cfg","app","app_lab"].forEach(quita);location.reload()},
+  cambia:function(){quita(CK);var c=lee("cfg")||{};delete c.llave;guarda("cfg",c);location.reload()}};
 
-function arranca(){var c=lee("app");
-  if(c&&c.t){monta(c.t);pide(c.etag).then(function(r){if(!r.igual&&r.t!==c.t){guarda("app",{t:r.t,etag:r.etag});nueva()}},function(){});return}
+function arranca(){var c=lee(CK);
+  if(c&&c.t){monta(c.t);pide(c.etag).then(function(r){if(!r.igual&&r.t!==c.t){guarda(CK,{t:r.t,etag:r.etag});nueva()}},function(){});return}
   $("estado-p").textContent="Cargando la app…";$("otra").hidden=false;
-  pide().then(function(r){guarda("app",{t:r.t,etag:r.etag});monta(r.t)},function(e){avisa(motivo(e&&e.code));$("estado-p").textContent="No se ha podido abrir.";
+  pide().then(function(r){guarda(CK,{t:r.t,etag:r.etag});monta(r.t)},function(e){avisa(motivo(e&&e.code));$("estado-p").textContent="No se ha podido abrir.";
     var b=document.createElement("button");b.type="button";b.textContent="Reintentar";b.addEventListener("click",function(){location.reload()});$("puerta").insertBefore(b,$("otra"))})}
 
 $("alta").addEventListener("submit",function(ev){ev.preventDefault();var r=$("repo").value.trim().replace(/^https:\/\/github\.com\//i,"").replace(/\/+$/,""),l=$("llave").value.trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(r)){avisa("Escribe el repositorio como usuario/repositorio.");return}
   if(l.length<20){avisa("Pega la llave completa.");return}
   avisa("");cfg={repo:r,llave:l};var b=$("entra");b.disabled=true;b.textContent="Comprobando…";
-  pide().then(function(x){guarda("cfg",cfg);guarda("app",{t:x.t,etag:x.etag});monta(x.t)},function(e){b.disabled=false;b.textContent="Entrar";avisa(motivo(e&&e.code))})});
+  pide().then(function(x){guarda("cfg",cfg);guarda(CK,{t:x.t,etag:x.etag});monta(x.t)},function(e){b.disabled=false;b.textContent="Entrar";avisa(motivo(e&&e.code))})});
 $("otra").addEventListener("click",function(){avisa("");formulario()});
 
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
